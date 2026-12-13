@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: vuong-quoc-bang-nhan
+    runtime: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: VQB_ADMIN_PIN
+        generateValue: true
